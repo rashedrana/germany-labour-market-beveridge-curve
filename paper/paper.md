@@ -1,0 +1,613 @@
+# Germany's Tight Labour Market: Job Vacancies, Unemployment and the Beveridge Curve, 2010–2025
+
+**Rashed Rana**
+Master's student, Artificial Intelligence for Industrial Applications,
+OTH Amberg-Weiden, Germany
+
+*Manuscript prepared for journal submission. All results are computed from
+the published datasets cited below; the complete analysis code (Python and
+SQL) is openly available (see Data Availability).*
+
+---
+
+## Abstract
+
+Germany's labour market tightened almost without interruption for a
+decade, then snapped to its tightest point on record, then cooled.
+Using Eurostat job vacancy and Labour Force Survey data for 2010–2025,
+this study analyses annual data and 61 seasonally adjusted quarters
+(2010-Q4 to 2025-Q4) with descriptive statistics, ordinary least-squares
+regression and a structured SQL analysis, and benchmarks Germany against
+France, Italy, Spain, the Netherlands, Poland and the EU27. The job
+vacancy rate in the business economy rose from 1.7% in 2010 to 3.5% in
+2019 while the unemployment rate fell from 6.6% to 2.9%, its lowest in
+the series. Vacancies then surged to 4.7% in 2022 (4.9% in 2022-Q2;
+1,496,394 open posts in 2022-Q4) while unemployment stayed near 3.1%,
+before both rates moved back: 2.8% vacancies and 3.8% unemployment in
+2025. The vacancy-to-unemployment rate ratio rose from 0.26 in 2010 to
+1.52 in 2022 and fell back to 0.74 in 2025. The Beveridge curve shifted
+outwards after 2020: the pre-COVID fit (2010–2019) has slope −0.39
+(R² = 0.73), the post-2020 fit slope −2.24 (R² = 0.77), and a shift
+model with a post-2020 intercept and interaction (R² = 0.83) finds both
+terms highly significant (p < 0.001); at unemployment of 3.0–3.5%, the
+mean vacancy rate was 3.31% before COVID and 4.17% after, a gap of 0.86
+percentage points. The shortage was broad but uneven: construction
+peaked at 7.3% vacancies in 2022, manufacturing at only 2.9%. In 2025
+Germany had the second-highest vacancy rate (2.8%) and the second-lowest
+unemployment rate (3.8%) in the comparison group, behind only the
+Netherlands on vacancies. Young workers and the long-term unemployed
+shared unevenly in the boom: youth unemployment was still 7.1% in 2025,
+1.87 times the overall rate, while the long-term share of unemployment
+fell from 50.7% in 2010 to 27.9% in 2025 and the employment rate of
+20–64-year-olds rose from 74.0% to 81.1%. The results describe a labour
+market in which matching, not job creation, became the binding
+constraint after 2020.
+
+**Keywords:** Beveridge curve; job vacancy rate; unemployment; labour-market tightness; Germany; mismatch; COVID-19
+
+---
+
+## 1. Introduction
+
+For most of the 2010s, Germany's labour market delivered a result that
+had eluded it for a generation: unemployment fell every year while
+employers reported more and more unfilled posts. The unemployment rate
+(15–74, Labour Force Survey) declined from 6.6% in 2010 to 2.9% in
+2019, and the job vacancy rate in the business economy more than
+doubled, from 1.7% to 3.5%. The COVID-19 pandemic interrupted both
+series for barely a year. By 2022, the vacancy rate reached 4.7%, the
+highest annual value in the Eurostat series, with almost 1.5 million
+open posts in the final quarter of the year, while unemployment stayed
+at 3.1%. Since then the market has cooled: vacancies fell to 2.8% in
+2025 while unemployment rose to 3.8%. The same decade made "shortage"
+a household word in German economic debate: the Federal Employment
+Agency's 2024 bottleneck analysis lists 163 occupations that employers
+cannot fill [11], and demographic ageing means the supply side will
+tighten further as the baby-boom cohorts retire.
+
+This paper measures that tightening and asks whether it changed the
+way the German labour market matches workers to jobs. Five questions
+organise the analysis:
+
+- **RQ1 (Scale and pace).** How far and how fast did vacancies rise and
+  unemployment fall between 2010 and 2025, and what did the pandemic
+  and the 2022 peak do to the trend?
+- **RQ2 (The curve).** Does the German Beveridge curve, the relation
+  between the vacancy rate and the unemployment rate, hold its
+  pre-COVID shape, or did it shift outwards after 2020, as a
+  deterioration in matching would imply?
+- **RQ3 (Tightness).** How tight did the market become, measured by the
+  vacancy-to-unemployment ratio and by the number of open posts?
+- **RQ4 (Sectors).** Was the shortage economy-wide or concentrated in
+  particular sectors?
+- **RQ5 (Distribution and comparison).** Who was left behind -- young
+  workers, the long-term unemployed -- and how does Germany compare with
+  its European peers?
+
+The contribution is measurement with a test attached. The paper
+documents the full 2010–2025 period, including the post-pandemic peak
+and the 2023–2025 cooling that earlier studies could not observe, and
+it tests the Beveridge shift formally on quarterly data instead of
+asserting it from a chart. Every number reported below is generated by
+published code (Python and SQL) from six Eurostat datasets.
+
+## 2. Literature review
+
+### 2.1 The Beveridge curve and matching theory
+
+The curve is named after William Beveridge, who in 1944 discussed the
+relationship between the demand for workers, captured by vacancies,
+and the rate of unemployment, and argued that full employment meant
+more vacant jobs than unemployed workers [4]. He never drew the curve;
+the graphical UV analysis was developed later, but the negative
+relationship between unemployment (u) and vacancies (v) that he
+implied has proved robust across countries [13]. Blanchard and Diamond
+[5] gave the relation its modern form: aggregate-activity shocks move
+the economy along a downward-sloping Beveridge curve, while
+reallocation shocks shift it. Their framework separates cyclical
+movements, in which unemployment and vacancies move in opposite
+directions, from structural shifts, in which both rise together.
+
+The microeconomic foundation is search and matching theory. Diamond
+[6] showed how aggregate demand management works when trade is
+decentralised and matching takes time; Mortensen and Pissarides [7]
+built the job-creation and job-destruction model in which vacancies
+and unemployment coexist in equilibrium; Pissarides [8] systematised
+the theory. In that framework the matching function turns the stocks
+of unemployed workers and open vacancies into a flow of new hires, and
+the vacancy-to-unemployment ratio, labour-market tightness, governs
+both the job-finding rate and the vacancy-filling rate. Shimer [9]
+showed that the textbook model struggles to reproduce the observed
+volatility of tightness, a warning that the slope of an estimated
+Beveridge curve should not be read as a deep parameter without
+qualification.
+
+### 2.2 Shifts, mismatch and the European evidence
+
+An outward shift of the Beveridge curve -- more vacancies at the same
+unemployment rate -- is the standard empirical signature of worse
+matching: skill mismatch, occupational mismatch, geographic mismatch
+or a slower matching technology. Bonthuis, Jarvis and Vanhala [10]
+tested the euro-area curves after the global financial crisis and
+found a significant outward shift and flattening at the aggregate
+level, with considerable heterogeneity across countries; skill
+mismatch, high construction employment shares and high home-ownership
+rates predicted larger shifts. Eurostat's own Beveridge-curve analysis
+[2] documents the same pattern for the EU through the pandemic: the
+vacancy rate collapsed in 2020, rebounded to record levels in 2022 and
+has fallen since, while unemployment stayed low -- a loop outwards and
+partly back. The present paper applies that lens to Germany alone, at
+quarterly frequency, and tests the shift with an interaction model
+rather than by visual inspection.
+
+### 2.3 The German labour market
+
+Germany entered the 2010s with the Hartz reforms behind it and a
+strong export economy, and unemployment fell in every year from 2010
+to 2019. The Federal Employment Agency's annual bottleneck analysis
+rates around 1,200 occupations on vacancy duration, jobseekers per
+vacancy, occupation-specific unemployment and wage growth; its 2024
+edition lists 163 shortage occupations, concentrated in nursing and
+health care, construction and the skilled trades, professional driving,
+childcare and technical occupations [11]. Destatis reports that the
+number of persons in employment averaged about 46.0 million in 2025,
+essentially unchanged from 2024, after growth had stalled [12]. The
+combination -- record vacancies in 2022, flat employment in 2025 and
+rising unemployment -- is the puzzle this paper quantifies.
+
+## 3. Data and methods
+
+**Data.** All data come from Eurostat, downloaded through the Eurostat
+dissemination API on 2 December 2026 [1]. Table 1 lists the six
+datasets. The job vacancy rate is the number of vacant posts as a
+percentage of all posts (vacant plus occupied) in the business economy
+(NACE Rev. 2 sections B–N), annual averages and quarterly values; the
+quarterly series is also used in seasonally adjusted form. The
+unemployment rate is the ILO/Labour Force Survey rate for ages 15–74.
+The employment rate covers ages 20–64, the Europe 2020 target group.
+Long-term unemployment means unemployed for 12 months or more,
+expressed as a share of all unemployed. Sectoral vacancy rates use
+NACE Rev. 2 sections: C manufacturing, F construction, G–N services,
+J information and communication, Q health and social work.
+
+*Table 1. Eurostat datasets used, with coverage as downloaded.*
+
+| Dataset (Eurostat code) | Content | Coverage |
+|---|---|---|
+| Job vacancy rate, annual (jvs_a_rate_r2) | Vacancy rate by NACE Rev. 2 | 2008–2025 |
+| Job vacancy statistics, quarterly (jvs_q_nace2) | Vacancies, occupied posts, vacancy rate | 2010-Q1–2025-Q4 |
+| Unemployment rate, annual (une_rt_a) | Unemployment rate by age | 2009–2025 (DE) |
+| Unemployment rate, quarterly (une_rt_q) | Unemployment rate, seasonally adjusted | 2010-Q1–2026-Q2 |
+| Employment and labour force, annual (lfsi_emp_a) | Employment rate 20–64 | 2009–2025 |
+| Long-term unemployment, annual (une_ltu_a) | Long-term unemployed, share and count | 2009–2025 |
+
+**Scope.** The main window is 2010–2025 for annual data (16
+observations; the German unemployment series starts in 2009 in this
+vintage, and the detailed sectoral vacancy rates in 2011). The
+Beveridge analysis uses 61 seasonally adjusted quarters from 2010-Q4
+to 2025-Q4; the seasonally adjusted quarterly unemployment rate for
+Germany starts in 2010-Q4, which sets the start of the panel. The
+European comparison covers Germany, France, Italy, Spain, the
+Netherlands, Poland and the EU27 aggregate.
+
+**Methods.** All figures are computed in Python (pandas) from the raw
+CSVs; the accompanying script (paper/analysis.py) writes every number
+quoted in the text to a results file, so no figure in the paper is
+typed by hand. Labour-market tightness is the ratio of the vacancy
+rate to the unemployment rate; because the two rates have different
+denominators (business-economy posts versus the whole labour force),
+it is a rates ratio, not vacancies per unemployed person, and it is
+labelled as such throughout. The Beveridge curve is estimated by
+ordinary least squares of the vacancy rate on the unemployment rate,
+separately for 2010–2019 and 2020–2025, and with a shift model that
+adds a post-2020 dummy and its interaction with unemployment; standard
+errors, p-values and R² are reported. A band comparison contrasts mean
+vacancy rates in the two eras at the same unemployment rate
+(3.0–3.5%). The documented SQL queries (sql/queries.sql) rebuild the
+headline series from a SQLite database (labour.db) built from the same
+CSVs, and the analysis script executes them and cross-checks the
+results. No causal claims are made: the regressions describe the
+joint movement of vacancies and unemployment, not the effect of one
+on the other.
+
+## 4. Results
+
+### 4.1 The tightening decade, the pandemic and the 2022 peak
+
+Germany's labour market tightened steadily for nine years (Figure 1).
+The vacancy rate rose from 1.7% in 2010 to 3.5% in 2019, with a dip
+to 2.4% in 2012–2013; over the same period unemployment fell from 6.6%
+to 2.9%, declining in every single year. By 2019 the market was
+already the tightest in the series: the vacancy-to-unemployment ratio
+stood at 1.21, up from 0.26 in 2010.
+
+![Figure 1](paper/figures/fig1_jvr_ur_annual.png)
+
+*Figure 1. Job vacancy rate (business economy) and unemployment rate
+(15–74), Germany, annual 2010–2025. Source: Eurostat (jvs_a_rate_r2,
+une_rt_a).*
+
+The pandemic broke the vacancy series but barely dented unemployment.
+In 2020 the vacancy rate fell 0.9 points to 2.6% while unemployment
+rose only 0.7 points to 3.6% -- a muted unemployment response in the
+deepest recession since the Second World War, consistent with the
+extensive use of short-time work. The rebound was fast and overshot:
+vacancies reached 3.5% again in 2021 and then 4.7% in 2022, the peak
+of the series, while unemployment actually fell to 3.1%. The quarterly
+data sharpen the picture: the seasonally adjusted vacancy rate troughed
+at 2.1% in 2020-Q2 and peaked at 4.9% in 2022-Q2, and the number of
+open posts reached 1,496,394 in 2022-Q4, against 1,085,433 in 2019-Q4.
+The annual mean vacancy count rose from 503,482 in 2010 to 1,387,666
+in 2022.
+
+Since 2022 the market has cooled from both sides. The vacancy rate
+fell to 4.3% in 2023, 3.5% in 2024 and 2.8% in 2025, a drop of 1.9
+points from the peak, while unemployment rose from 3.1% to 3.8%. The
+annual mean vacancy count fell to 832,182 in 2025, and the tightness
+ratio to 0.74 -- below its 2019 level of 1.21, but still nearly three
+times its 2010 level of 0.26. Over the full window the annual
+correlation between the vacancy rate and the unemployment rate is
+r = −0.80 (p = 0.0002, n = 16), and the annual OLS fit is
+JVR = 5.43 − 0.59·UR (R² = 0.64, p = 0.0002 for the slope). Table 2
+summarises the annual series.
+
+*Table 2. Germany, annual labour-market indicators, 2010–2025.*
+
+| Year | Vacancy (%) | Unempl. (%) | Tightness | Employment (%) | LTU (%) |
+|---|---|---|---|---|---|
+| 2010 | 1.7 | 6.6 | 0.26 | 74.0 | 50.7 |
+| 2011 | 2.6 | 5.5 | 0.47 | 75.4 | 51.6 |
+| 2012 | 2.4 | 5.1 | 0.47 | 75.8 | 48.9 |
+| 2013 | 2.4 | 4.9 | 0.49 | 76.3 | 48.1 |
+| 2014 | 2.5 | 4.7 | 0.53 | 76.7 | 47.5 |
+| 2015 | 2.6 | 4.4 | 0.59 | 77.0 | 47.1 |
+| 2016 | 2.7 | 3.9 | 0.69 | 77.6 | 44.0 |
+| 2017 | 3.0 | 3.5 | 0.86 | 78.3 | 44.9 |
+| 2018 | 3.3 | 3.2 | 1.03 | 79.0 | 44.1 |
+| 2019 | 3.5 | 2.9 | 1.21 | 79.7 | 40.8 |
+| 2020 | 2.6 | 3.6 | 0.72 | 78.3 | 31.5 |
+| 2021 | 3.5 | 3.6 | 0.97 | 79.6 | 32.7 |
+| 2022 | 4.7 | 3.1 | 1.52 | 80.8 | 33.6 |
+| 2023 | 4.3 | 3.1 | 1.39 | 81.1 | 31.1 |
+| 2024 | 3.5 | 3.5 | 1.00 | 81.1 | 28.6 |
+| 2025 | 2.8 | 3.8 | 0.74 | 81.1 | 27.9 |
+
+### 4.2 The Beveridge curve shifted outwards after 2020
+
+Figure 2 plots the 61 seasonally adjusted quarters. The 2010–2019
+points (blue) trace a shallow downward slope; the 2022–2025 points
+(teal) sit clearly above them at the same unemployment rates, and the
+2020–2021 points (orange) mark the pandemic loop down and back. The
+annual path (Figure 8, Section 4.6) tells the same story in time
+order: the economy travelled down-left along the curve until 2019,
+looped down in 2020, jumped up-right in 2022, and has since moved
+down-right as vacancies fell and unemployment rose.
+
+![Figure 2](paper/figures/fig2_beveridge_quarterly.png)
+
+*Figure 2. Beveridge curve, Germany, quarterly seasonally adjusted
+data, 2010-Q4 to 2025-Q4, with separate OLS fits for 2010–2019 and
+2020–2025. Source: Eurostat (jvs_q_nace2, une_rt_q).*
+
+The regressions confirm the visual shift (Table 3). Before COVID the
+slope is −0.39 (standard error 0.04, R² = 0.73, n = 37 quarters);
+after 2020 it is −2.24 (standard error 0.26, R² = 0.77, n = 24).
+A pooled shift model -- vacancy rate on unemployment, a post-2020
+dummy and their interaction -- fits the 61 quarters with R² = 0.83,
+and both the intercept shift (+6.86, p < 0.001) and the interaction
+(−1.86, p < 0.001) are highly significant. The post-2020 slope is
+estimated over a narrow unemployment range (3.1–4.0%), so its exact
+value should not be extrapolated, but the direction is unambiguous:
+at the same unemployment rate, Germany now posts substantially more
+vacancies than it did before the pandemic.
+
+*Table 3. Beveridge-curve OLS regressions, Germany, quarterly
+seasonally adjusted data. Dependent variable: job vacancy rate (%).*
+
+| Model | Quarters | Intercept | Slope on UR | Post-2020 | UR × post-2020 | R² |
+|---|---|---|---|---|---|---|
+| 2010–2019 | 37 | 4.44 | −0.39 | -- | -- | 0.73 |
+| 2020–2025 | 24 | 11.29 | −2.24 | -- | -- | 0.77 |
+| Pooled | 61 | 5.52 | −0.61 | -- | -- | 0.54 |
+| Shift model | 61 | 4.44 | −0.39 | 6.86 | −1.86 | 0.83 |
+
+A band comparison makes the shift concrete without any functional
+form. In quarters where the unemployment rate lay between 3.0% and
+3.5%, the mean vacancy rate was 3.31% before COVID (7 quarters) and
+4.17% after 2020 (13 quarters) -- 0.86 points higher at the same
+unemployment. The pooled quarterly correlation is r = −0.74
+(p < 0.001); within eras it is r = −0.86 before COVID and r = −0.88
+after 2020. The curve did not disappear -- the negative relation is
+if anything stronger within each era -- but it moved outwards.
+
+### 4.3 Tightness and the number of open posts
+
+Figure 3 combines the two sides of tightness: the vacancy count and
+the rates ratio. The annual mean number of vacancies rose from
+503,482 in 2010 to 1,057,672 in 2019, collapsed to 762,416 in 2020,
+then surged to 1,387,666 in 2022 before falling to 832,182 in 2025.
+The tightness ratio followed the same arc -- 0.26 in 2010, 1.21 in
+2019, 0.72 in the pandemic year, a peak of 1.52 in 2022, and 0.74 in
+2025. Two readings follow. First, the 2022 peak was a genuine
+extremity: nearly 1.4 million open posts on average, 1.5 million in
+the final quarter, against an unemployment rate of about 3%. Second,
+the 2023–2025 cooling has been orderly rather than a collapse:
+vacancies fell by roughly 40% from their 2022 mean while
+unemployment rose only 0.7 points, so the market loosened without a
+jobs crisis.
+
+![Figure 3](paper/figures/fig3_tightness_vacancies.png)
+
+*Figure 3. Annual mean job vacancies (thousands, bars) and
+labour-market tightness, the vacancy rate divided by the unemployment
+rate (line), Germany, 2010–2025. Source: Eurostat (jvs_q_nace2,
+jvs_a_rate_r2, une_rt_a).*
+
+### 4.4 The shortage was broad, but construction led
+
+Sectoral vacancy rates are available from 2011 (Figure 4, Table 4).
+Every sector peaked in 2022 (health and social work in 2023, at
+4.4%), and every sector has cooled since, but the levels differ
+sharply. Construction was the tightest sector throughout: 2.9% in
+2011, 5.7% in 2019, 7.3% in 2022 and still 4.1% in 2025 -- the highest
+of any sector in every anchor year. Information and communication
+reached 5.6% in 2022 and fell the furthest, by 2.9 points to 2.7% in
+2025. Services (G–N) tracked the business-economy average closely
+(5.1% in 2022, 3.0% in 2025). Manufacturing was the loosest sector in
+every anchor year: 1.4% in 2011, 1.8% in 2019, 2.9% in 2022 and 1.7%
+in 2025 -- below its own 2019 level and barely above its 2011 level.
+The pattern fits the Federal Employment Agency's bottleneck list [11]:
+the shortage occupations cluster in construction, the skilled trades
+and care, not in manufacturing, where the 2023–2025 industrial
+weakness shows up directly as the lowest vacancy rate in the economy.
+
+![Figure 4](paper/figures/fig4_sectoral_jvr.png)
+
+*Figure 4. Job vacancy rates by sector, Germany, 2011–2025.
+Source: Eurostat (jvs_a_rate_r2).*
+
+*Table 4. Sectoral job vacancy rates (%), Germany, anchor years.*
+
+| Sector | 2011 | 2015 | 2019 | 2022 | 2025 |
+|---|---|---|---|---|---|
+| Manufacturing (C) | 1.4 | 1.3 | 1.8 | 2.9 | 1.7 |
+| Construction (F) | 2.9 | 3.3 | 5.7 | 7.3 | 4.1 |
+| Services (G–N) | 3.1 | 3.1 | 4.0 | 5.1 | 3.0 |
+| Information & communication (J) | 3.5 | 3.5 | 4.3 | 5.6 | 2.7 |
+| Health & social work (Q) | 1.9 | 2.3 | 3.3 | 4.3 | 2.7 |
+
+### 4.5 Germany in Europe: tight, but not the tightest
+
+In 2025 Germany had the second-highest vacancy rate and the
+second-lowest unemployment rate in the comparison group (Figure 5,
+Table 5). The Netherlands led on vacancies at 4.4% with unemployment
+of 3.9%; Germany followed at 2.8% vacancies and 3.8% unemployment,
+against an EU27 average of 2.1% vacancies and 6.0% unemployment.
+Spain sat at the other end: 0.7% vacancies and 10.5% unemployment,
+though its unemployment rate has fallen furthest since 2010, by 9.4
+points from 19.9%. Poland combined the lowest unemployment (3.1%)
+with a low vacancy rate (0.8%), a pattern that reflects lower
+registration of vacancies rather than a looser market. Across the
+seven economies the cross-sectional correlation between the two rates
+in 2025 is weak and not significant (r = −0.43, p = 0.33, n = 7):
+within a single year, institutions and vacancy registration differ
+too much for the Beveridge relation to show across countries, which
+is why the paper's tests use Germany's own time series.
+
+![Figure 5](paper/figures/fig5_eu_2025.png)
+
+*Figure 5. Job vacancy and unemployment rates, 2025, Germany and
+peers. Source: Eurostat (jvs_a_rate_r2, une_rt_a).*
+
+*Table 5. Vacancy and unemployment rates, 2025, with changes.*
+
+| Country | Vacancy 2025 (%) | Vacancy change 2019–25 (pp) | Unemployment 2025 (%) | Unemployment change 2010–25 (pp) |
+|---|---|---|---|---|
+| Netherlands | 4.4 | +0.8 | 3.9 | −2.2 |
+| Germany | 2.8 | −0.7 | 3.8 | −2.8 |
+| France | 2.3 | +0.2 | 7.7 | −1.6 |
+| EU27 | 2.1 | −0.3 | 6.0 | −4.1 |
+| Italy | 1.8 | +0.4 | 6.1 | −2.4 |
+| Poland | 0.8 | −0.4 | 3.1 | −6.9 |
+| Spain | 0.7 | +0.2 | 10.5 | −9.4 |
+
+### 4.6 Who was left behind: young workers and the long-term unemployed
+
+The boom did not reach everyone equally (Figures 6–7). Youth
+unemployment (15–24) fell from 10.5% in 2010 to 6.1% in 2019 and 5.9%
+in 2023, but it rose faster than the overall rate in the cooling:
+7.1% in 2025 against 3.8% overall, a ratio of 1.87 -- young workers
+are still nearly twice as likely to be unemployed as the average
+worker, and the ratio has risen from 1.59 in 2010. The annual
+correlation between youth and total unemployment is r = 0.97
+(p < 0.001): the young move with the cycle, but at a higher level
+and with a wider amplitude (their 2020 jump was +1.8 points, against
++0.7 for the total).
+
+![Figure 6](paper/figures/fig6_youth_ur.png)
+
+*Figure 6. Youth (15–24) and total (15–74) unemployment rates,
+Germany, 2010–2025. Source: Eurostat (une_rt_a).*
+
+Long-term unemployment tells the opposite story -- a genuine
+improvement. The long-term share of all unemployed fell from 50.7%
+in 2010 to 27.9% in 2025, and the number of long-term unemployed from
+1,340,000 to 472,000. The sharpest single move came in 2020, when the
+share fell 9.3 points (40.8% to 31.5%) -- not because the long-term
+unemployed found work, but because newly unemployed workers flooded
+the denominator. That composition effect unwound only slowly: the
+share stayed near one-third through 2022–2023 before resuming its
+decline. Over the same period the employment rate of 20–64-year-olds
+rose from 74.0% in 2010 to 81.1% in 2025, gaining in every year
+except the pandemic year 2020 and then flat at 81.1% in 2023–2025, the employment expansion has stalled exactly as the vacancy rate has
+fallen.
+
+![Figure 7](paper/figures/fig7_emp_ltu.png)
+
+*Figure 7. Employment rate (20–64) and long-term unemployed as a
+share of all unemployed, Germany, 2010–2025. Source: Eurostat
+(lfsi_emp_a, une_ltu_a).*
+
+![Figure 8](paper/figures/fig8_beveridge_annual.png)
+
+*Figure 8. Beveridge curve, Germany, annual data 2010–2025, with
+the path through time. Source: Eurostat (jvs_a_rate_r2, une_rt_a).*
+
+## 5. Discussion
+
+Three findings carry the paper. The first is the scale of the
+tightening. A vacancy rate of 4.7% with unemployment at 3.1% in 2022
+is far outside Germany's pre-pandemic experience: in 2019, at the
+same unemployment rate of about 3%, the vacancy rate was 3.5%. The
+shift model quantifies the gap, and the band comparison puts it in
+plain terms: 0.86 points more vacancies at the same unemployment.
+In the language of Blanchard and Diamond [5], the German economy
+moved along its Beveridge curve until 2019 and then shifted the
+curve outwards -- the signature of a matching problem, not merely a
+hot economy.
+
+The second finding is that the shift has not reversed. By 2025 the
+economy had moved back down-right -- fewer vacancies, more
+unemployment -- but the 2022–2025 points in Figure 2 still sit above
+the pre-COVID line. The cooling looks like movement along the new,
+outer curve rather than a return to the old one. That matches the
+European evidence in Bonthuis et al. [10], where crisis-era shifts
+proved persistent, and it matches the institutional facts: the
+Federal Employment Agency still lists 163 shortage occupations [11],
+and the sectors with the highest vacancy rates in 2025 -- construction
+at 4.1%, services at 3.0% -- are the sectors where the Agency's
+bottlenecks concentrate, while manufacturing, at 1.7%, has effectively
+stopped hiring into the downturn.
+
+The third finding qualifies the boom. Employment reached 81.1% of
+20–64-year-olds and long-term unemployment more than halved, so the
+tight market did pull people into work and did shorten unemployment
+spells. But young workers remain nearly twice as likely to be
+unemployed as the average, and their rate rose fastest in the
+cooling -- the group that enters the market in a downturn pays for
+it first. For policy, the results point in three directions. First,
+matching: training, recognition of foreign qualifications and
+occupational mobility address an outward-shifted curve better than
+demand stimulus, which would move the economy along it. Second,
+sectors: construction and care need supply-side measures, while
+manufacturing needs demand. Third, youth: entry-level hiring is the
+margin that adjusts first, so a cooling market hits new entrants
+before incumbents, and measures that protect first jobs matter most
+exactly when vacancies fall.
+
+The 2025 position deserves a plain statement. Vacancies at 2.8% and
+unemployment at 3.8% is a looser market than 2019 on both measures,
+yet the tightness ratio of 0.74 is still nearly three times its 2010
+level, and Germany remains the second-tightest large labour market in
+the comparison group. The shortage has eased; it has not ended.
+
+## 6. Limitations
+
+Six limitations bound the conclusions. First, the vacancy rate
+covers the business economy (NACE B–N) only; public administration,
+education and parts of health are outside it, so the all-economy
+vacancy rate would differ, though the business economy is where
+Eurostat's comparable series exists. Second, the annual figures
+straddle the 2021 redesign of the EU Labour Force Survey, which
+introduced breaks in series in several countries; small year-on-year
+moves around 2020–2021 should be read with that in mind, although
+the German series shows no visible jump at the break. Third, the
+post-2020 Beveridge slope is estimated over a narrow unemployment
+range (3.1–4.0%): it establishes that the curve shifted and
+steepened, not the exact slope a wider range would give. Fourth, the
+analysis is associational: the regressions describe the joint movement
+of vacancies and unemployment and cannot separate a matching shock
+from other shocks that move both series. Fifth, tightness here is a
+ratio of two rates with different denominators, not vacancies per
+unemployed person; the two concepts move together but are not
+identical. Sixth, annual averages hide within-year dynamics, and the
+quarterly panel, while seasonally adjusted, is short (61 quarters)
+for separating a persistent shift from a slow cyclical loop; two more
+years of data will sharpen that distinction.
+
+## 7. Conclusions
+
+Between 2010 and 2025 Germany's labour market travelled from slack
+to the tightest conditions in the Eurostat record and part-way back.
+Unemployment fell from 6.6% to 2.9% by 2019 while vacancies rose
+from 1.7% to 3.5%; the pandemic cut vacancies to 2.6% in 2020 while
+unemployment rose only 0.7 points; vacancies then peaked at 4.7% in
+2022 with almost 1.5 million open posts; and by 2025 vacancies had
+fallen to 2.8% and unemployment risen to 3.8%. The Beveridge curve
+shifted outwards after 2020 -- significantly, by 0.86 points of
+vacancy rate at the same unemployment -- and has not shifted back.
+The shortage was broad but uneven: construction peaked at 7.3%
+vacancies, manufacturing at only 2.9%. Germany remains the
+second-tightest labour market among its peers, its employment rate
+stands at 81.1%, long-term unemployment has more than halved, and
+yet young workers are still nearly twice as likely to be unemployed
+as the average worker. The binding constraint on the German labour
+market after 2020 was matching workers to jobs, and the data say
+that constraint has eased but not disappeared.
+
+## Data availability
+
+All data are public Eurostat datasets [1], downloaded through the
+Eurostat dissemination API on 2 December 2026 and stored in the
+project repository (data/). Analysis code (Python), SQL queries,
+figures and results are in the project repository:
+github.com/rashedrana/germany-labour-market-beveridge-curve.
+
+## References
+
+[1] Eurostat (2026). Database: Job vacancy rate by NACE Rev. 2
+activity -- annual data (jvs_a_rate_r2); Job vacancy statistics by
+NACE Rev. 2 activity -- quarterly data (jvs_q_nace2); Unemployment by
+sex and age -- annual data (une_rt_a); Unemployment by sex and age --
+quarterly data (une_rt_q); Employment and labour force by sex and age
+-- annual data (lfsi_emp_a); Long-term unemployment by sex -- annual
+data (une_ltu_a). Accessed 2 December 2026.
+
+[2] Eurostat (2026). "Job vacancy and unemployment rates --
+Beveridge curve." Statistics Explained. Data extracted September 2026.
+
+[3] Eurostat (2026). "Job vacancy statistics." Statistics Explained.
+Data extracted September 2026.
+
+[4] Beveridge, W. (1944). *Full Employment in a Free Society.*
+London: George Allen & Unwin.
+
+[5] Blanchard, O. J. & Diamond, P. (1989). "The Beveridge Curve."
+*Brookings Papers on Economic Activity* 1989(1), 1–60.
+
+[6] Diamond, P. A. (1982). "Aggregate Demand Management in Search
+Equilibrium." *Journal of Political Economy* 90(5), 881–894.
+
+[7] Mortensen, D. T. & Pissarides, C. A. (1994). "Job Creation and
+Job Destruction in the Theory of Unemployment." *Review of Economic
+Studies* 61(3), 397–415.
+
+[8] Pissarides, C. A. (2000). *Equilibrium Unemployment Theory.*
+2nd ed. Cambridge, MA: MIT Press.
+
+[9] Shimer, R. (2005). "The Cyclical Behavior of Equilibrium
+Unemployment and Vacancies." *American Economic Review* 95(1),
+25–49.
+
+[10] Bonthuis, B., Jarvis, V. & Vanhala, J. (2016). "Shifts in euro
+area Beveridge curves and their determinants." *IZA Journal of Labor
+Policy* 5, 20, 1–17. DOI: 10.1186/s40173-016-0076-7.
+
+[11] Bundesagentur für Arbeit (2024). *Fachkräfteengpassanalyse
+2024.* Nürnberg: Bundesagentur für Arbeit.
+
+[12] Statistisches Bundesamt (Destatis) (2026).
+"Erwerbstätigenzahl im Jahresdurchschnitt 2025 fast unverändert."
+Press release, January 2026.
+
+[13] Yashiv, E. (2007). "The Beveridge Curve." CEP Discussion Paper
+No. 807. London School of Economics.
+
+## Declaration
+
+This manuscript was prepared with AI assistance for data analysis and
+drafting, under the author's direction. All results were computed from
+the published datasets with the openly available code listed above and
+verified by the author, who takes full responsibility for the content.
+This disclosure will be adapted to the author guidelines of the venue
+at the time of submission.

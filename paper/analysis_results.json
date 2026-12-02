@@ -1,0 +1,726 @@
+{
+ "coverage": {
+  "jvr_annual": [
+   "2008",
+   "2025"
+  ],
+  "ur_annual": [
+   "2005",
+   "2025"
+  ],
+  "jvr_quarterly_de": [
+   "2010-Q1",
+   "2025-Q4"
+  ],
+  "ur_quarterly": [
+   "2010-Q1",
+   "2026-Q2"
+  ],
+  "downloaded": "2026-12-02"
+ },
+ "de_annual": {
+  "2010": {
+   "jvr": 1.7,
+   "ur": 6.6,
+   "youth_ur": 10.5,
+   "emp_rate": 74.0,
+   "ltu_share": 50.7,
+   "ltu_ths": 1340.0,
+   "tightness": 0.26,
+   "youth_gap": 3.9,
+   "youth_ratio": 1.59
+  },
+  "2011": {
+   "jvr": 2.6,
+   "ur": 5.5,
+   "youth_ur": 9.1,
+   "emp_rate": 75.4,
+   "ltu_share": 51.6,
+   "ltu_ths": 1150.0,
+   "tightness": 0.47,
+   "youth_gap": 3.6,
+   "youth_ratio": 1.65
+  },
+  "2012": {
+   "jvr": 2.4,
+   "ur": 5.1,
+   "youth_ur": 8.6,
+   "emp_rate": 75.8,
+   "ltu_share": 48.9,
+   "ltu_ths": 1009.0,
+   "tightness": 0.47,
+   "youth_gap": 3.5,
+   "youth_ratio": 1.69
+  },
+  "2013": {
+   "jvr": 2.4,
+   "ur": 4.9,
+   "youth_ur": 8.3,
+   "emp_rate": 76.3,
+   "ltu_share": 48.1,
+   "ltu_ths": 971.0,
+   "tightness": 0.49,
+   "youth_gap": 3.4,
+   "youth_ratio": 1.69
+  },
+  "2014": {
+   "jvr": 2.5,
+   "ur": 4.7,
+   "youth_ur": 8.2,
+   "emp_rate": 76.7,
+   "ltu_share": 47.5,
+   "ltu_ths": 917.0,
+   "tightness": 0.53,
+   "youth_gap": 3.5,
+   "youth_ratio": 1.74
+  },
+  "2015": {
+   "jvr": 2.6,
+   "ur": 4.4,
+   "youth_ur": 7.7,
+   "emp_rate": 77.0,
+   "ltu_share": 47.1,
+   "ltu_ths": 846.0,
+   "tightness": 0.59,
+   "youth_gap": 3.3,
+   "youth_ratio": 1.75
+  },
+  "2016": {
+   "jvr": 2.7,
+   "ur": 3.9,
+   "youth_ur": 7.5,
+   "emp_rate": 77.6,
+   "ltu_share": 44.0,
+   "ltu_ths": 717.0,
+   "tightness": 0.69,
+   "youth_gap": 3.6,
+   "youth_ratio": 1.92
+  },
+  "2017": {
+   "jvr": 3.0,
+   "ur": 3.5,
+   "youth_ur": 7.2,
+   "emp_rate": 78.3,
+   "ltu_share": 44.9,
+   "ltu_ths": 668.0,
+   "tightness": 0.86,
+   "youth_gap": 3.7,
+   "youth_ratio": 2.06
+  },
+  "2018": {
+   "jvr": 3.3,
+   "ur": 3.2,
+   "youth_ur": 6.6,
+   "emp_rate": 79.0,
+   "ltu_share": 44.1,
+   "ltu_ths": 591.0,
+   "tightness": 1.03,
+   "youth_gap": 3.4,
+   "youth_ratio": 2.06
+  },
+  "2019": {
+   "jvr": 3.5,
+   "ur": 2.9,
+   "youth_ur": 6.1,
+   "emp_rate": 79.7,
+   "ltu_share": 40.8,
+   "ltu_ths": 510.0,
+   "tightness": 1.21,
+   "youth_gap": 3.2,
+   "youth_ratio": 2.1
+  },
+  "2020": {
+   "jvr": 2.6,
+   "ur": 3.6,
+   "youth_ur": 7.9,
+   "emp_rate": 78.3,
+   "ltu_share": 31.5,
+   "ltu_ths": 475.0,
+   "tightness": 0.72,
+   "youth_gap": 4.3,
+   "youth_ratio": 2.19
+  },
+  "2021": {
+   "jvr": 3.5,
+   "ur": 3.6,
+   "youth_ur": 7.0,
+   "emp_rate": 79.6,
+   "ltu_share": 32.7,
+   "ltu_ths": 496.0,
+   "tightness": 0.97,
+   "youth_gap": 3.4,
+   "youth_ratio": 1.94
+  },
+  "2022": {
+   "jvr": 4.7,
+   "ur": 3.1,
+   "youth_ur": 6.0,
+   "emp_rate": 80.8,
+   "ltu_share": 33.6,
+   "ltu_ths": 455.0,
+   "tightness": 1.52,
+   "youth_gap": 2.9,
+   "youth_ratio": 1.94
+  },
+  "2023": {
+   "jvr": 4.3,
+   "ur": 3.1,
+   "youth_ur": 5.9,
+   "emp_rate": 81.1,
+   "ltu_share": 31.1,
+   "ltu_ths": 417.0,
+   "tightness": 1.39,
+   "youth_gap": 2.8,
+   "youth_ratio": 1.9
+  },
+  "2024": {
+   "jvr": 3.5,
+   "ur": 3.5,
+   "youth_ur": 6.6,
+   "emp_rate": 81.1,
+   "ltu_share": 28.6,
+   "ltu_ths": 434.0,
+   "tightness": 1.0,
+   "youth_gap": 3.1,
+   "youth_ratio": 1.89
+  },
+  "2025": {
+   "jvr": 2.8,
+   "ur": 3.8,
+   "youth_ur": 7.1,
+   "emp_rate": 81.1,
+   "ltu_share": 27.9,
+   "ltu_ths": 472.0,
+   "tightness": 0.74,
+   "youth_gap": 3.3,
+   "youth_ratio": 1.87
+  }
+ },
+ "de_annual_range": [
+  2008,
+  2025
+ ],
+ "changes_pp": {
+  "ur_2010_2019": -3.7,
+  "ur_2019_2020": 0.7,
+  "ur_2022_2025": 0.7,
+  "ur_2010_2025": -2.8,
+  "jvr_2010_2019": 1.8,
+  "jvr_2019_2020": -0.9,
+  "jvr_2019_2022": 1.2,
+  "jvr_2022_2025": -1.9,
+  "jvr_2010_2025": 1.1,
+  "emp_2010_2025": 7.1,
+  "ltu_2010_2025": -22.8,
+  "ltu_2019_2020": -9.3,
+  "youth_2010_2019": -4.4,
+  "youth_2022_2025": 1.1
+ },
+ "levels": {
+  "jvr_peak": [
+   2022,
+   4.7
+  ],
+  "jvr_2010": 1.7,
+  "jvr_2019": 3.5,
+  "jvr_2025": 2.8,
+  "ur_2010": 6.6,
+  "ur_2019": 2.9,
+  "ur_2025": 3.8,
+  "ur_min": [
+   2019,
+   2.9
+  ],
+  "emp_2010": 74.0,
+  "emp_2025": 81.1,
+  "ltu_2010": 50.7,
+  "ltu_2025": 27.9,
+  "tightness_2010": 0.26,
+  "tightness_2019": 1.21,
+  "tightness_2022": 1.52,
+  "tightness_2025": 0.74,
+  "youth_ratio_2025": 1.87,
+  "youth_gap_2025": 3.3
+ },
+ "corr_annual": {
+  "jvr_ur_2010_2025": {
+   "r": -0.801,
+   "p": 0.0002,
+   "n": 16
+  },
+  "emp_ur_2010_2025": {
+   "r": -0.891,
+   "p": "<0.0001",
+   "n": 16
+  },
+  "ltu_ur_2010_2025": {
+   "r": 0.694,
+   "p": 0.0029,
+   "n": 16
+  },
+  "youth_ur_2010_2025": {
+   "r": 0.965,
+   "p": "<0.0001",
+   "n": 16
+  }
+ },
+ "ols_annual_beveridge": {
+  "n": 16,
+  "r2": 0.641,
+  "coef": {
+   "const": 5.4254,
+   "ur": -0.5918
+  },
+  "se": {
+   "const": 0.4982,
+   "ur": 0.1184
+  },
+  "p": {
+   "const": "<0.0001",
+   "ur": 0.0002
+  }
+ },
+ "quarters_n": 61,
+ "quarterly_levels": {
+  "jvr_sa_peak": [
+   "2022-Q2",
+   4.9
+  ],
+  "jvr_sa_trough_covid": [
+   "2020-Q2",
+   2.1
+  ],
+  "jvr_sa_2020q2": 2.1,
+  "jvr_sa_2019q4": 3.4,
+  "ur_sa_2020q2": 3.6,
+  "ur_sa_2022q4": 3.1,
+  "ur_sa_2025q4": 3.9,
+  "jobvac_peak_nsa": [
+   "2022-Q4",
+   1496394
+  ],
+  "jobvac_2019q4_nsa": 1085433,
+  "jobvac_2025q4_nsa": 913239
+ },
+ "jobvac_annual_mean": {
+  "2010": 503482,
+  "2011": 692372,
+  "2012": 632221,
+  "2013": 631881,
+  "2014": 693978,
+  "2015": 721323,
+  "2016": 766921,
+  "2017": 879113,
+  "2018": 988516,
+  "2019": 1057672,
+  "2020": 762416,
+  "2021": 1009781,
+  "2022": 1387666,
+  "2023": 1304682,
+  "2024": 1048424,
+  "2025": 832182
+ },
+ "corr_quarterly": {
+  "pooled": {
+   "r": -0.735,
+   "p": "<0.0001",
+   "n": 61
+  },
+  "pre_covid_2010_2019": {
+   "r": -0.856,
+   "p": "<0.0001",
+   "n": 37
+  },
+  "post_2020_2025": {
+   "r": -0.878,
+   "p": "<0.0001",
+   "n": 24
+  }
+ },
+ "ols_beveridge_pooled": {
+  "n": 61,
+  "r2": 0.54,
+  "coef": {
+   "const": 5.5177,
+   "ur": -0.6142
+  },
+  "se": {
+   "const": 0.2988,
+   "ur": 0.0738
+  },
+  "p": {
+   "const": "<0.0001",
+   "ur": "<0.0001"
+  }
+ },
+ "ols_beveridge_pre": {
+  "n": 37,
+  "r2": 0.733,
+  "coef": {
+   "const": 4.4373,
+   "ur": -0.3859
+  },
+  "se": {
+   "const": 0.1726,
+   "ur": 0.0394
+  },
+  "p": {
+   "const": "<0.0001",
+   "ur": "<0.0001"
+  }
+ },
+ "ols_beveridge_post": {
+  "n": 24,
+  "r2": 0.771,
+  "coef": {
+   "const": 11.2944,
+   "ur": -2.2435
+  },
+  "se": {
+   "const": 0.9022,
+   "ur": 0.2604
+  },
+  "p": {
+   "const": "<0.0001",
+   "ur": "<0.0001"
+  }
+ },
+ "ols_beveridge_shift": {
+  "n": 61,
+  "r2": 0.83,
+  "coef": {
+   "const": 4.4373,
+   "ur": -0.3859,
+   "post2020": 6.857,
+   "ur_x_post2020": -1.8576
+  },
+  "se": {
+   "const": 0.2385,
+   "ur": 0.0544,
+   "post2020": 0.7212,
+   "ur_x_post2020": 0.2039
+  },
+  "p": {
+   "const": "<0.0001",
+   "ur": "<0.0001",
+   "post2020": "<0.0001",
+   "ur_x_post2020": "<0.0001"
+  }
+ },
+ "beveridge_band_ur_3_3p5": {
+  "pre": {
+   "n": 7,
+   "mean_jvr": 3.31
+  },
+  "post": {
+   "n": 13,
+   "mean_jvr": 4.17
+  }
+ },
+ "sectoral": {
+  "2011": {
+   "Manufacturing": 1.4,
+   "Construction": 2.9,
+   "Services": 3.1,
+   "Information & communication": 3.5,
+   "Health & social work": 1.9
+  },
+  "2015": {
+   "Manufacturing": 1.3,
+   "Construction": 3.3,
+   "Services": 3.1,
+   "Information & communication": 3.5,
+   "Health & social work": 2.3
+  },
+  "2019": {
+   "Manufacturing": 1.8,
+   "Construction": 5.7,
+   "Services": 4.0,
+   "Information & communication": 4.3,
+   "Health & social work": 3.3
+  },
+  "2022": {
+   "Manufacturing": 2.9,
+   "Construction": 7.3,
+   "Services": 5.1,
+   "Information & communication": 5.6,
+   "Health & social work": 4.3
+  },
+  "2025": {
+   "Manufacturing": 1.7,
+   "Construction": 4.1,
+   "Services": 3.0,
+   "Information & communication": 2.7,
+   "Health & social work": 2.7
+  }
+ },
+ "sectoral_changes": {
+  "Manufacturing": {
+   "2011_2019": 0.4,
+   "2019_2022": 1.1,
+   "2022_2025": -1.2,
+   "max": [
+    2022,
+    2.9
+   ]
+  },
+  "Construction": {
+   "2011_2019": 2.8,
+   "2019_2022": 1.6,
+   "2022_2025": -3.2,
+   "max": [
+    2022,
+    7.3
+   ]
+  },
+  "Services": {
+   "2011_2019": 0.9,
+   "2019_2022": 1.1,
+   "2022_2025": -2.1,
+   "max": [
+    2022,
+    5.1
+   ]
+  },
+  "Information & communication": {
+   "2011_2019": 0.8,
+   "2019_2022": 1.3,
+   "2022_2025": -2.9,
+   "max": [
+    2022,
+    5.6
+   ]
+  },
+  "Health & social work": {
+   "2011_2019": 1.4,
+   "2019_2022": 1.0,
+   "2022_2025": -1.6,
+   "max": [
+    2023,
+    4.4
+   ]
+  }
+ },
+ "eu_2025": {
+  "DE": {
+   "jvr2025": 2.8,
+   "jvr2019": 3.5,
+   "ur2025": 3.8,
+   "ur2010": 6.6,
+   "jvr_change_2019_2025": -0.7,
+   "ur_change_2010_2025": -2.8
+  },
+  "FR": {
+   "jvr2025": 2.3,
+   "jvr2019": 2.1,
+   "ur2025": 7.7,
+   "ur2010": 9.3,
+   "jvr_change_2019_2025": 0.2,
+   "ur_change_2010_2025": -1.6
+  },
+  "IT": {
+   "jvr2025": 1.8,
+   "jvr2019": 1.4,
+   "ur2025": 6.1,
+   "ur2010": 8.5,
+   "jvr_change_2019_2025": 0.4,
+   "ur_change_2010_2025": -2.4
+  },
+  "ES": {
+   "jvr2025": 0.7,
+   "jvr2019": 0.5,
+   "ur2025": 10.5,
+   "ur2010": 19.9,
+   "jvr_change_2019_2025": 0.2,
+   "ur_change_2010_2025": -9.4
+  },
+  "NL": {
+   "jvr2025": 4.4,
+   "jvr2019": 3.6,
+   "ur2025": 3.9,
+   "ur2010": 6.1,
+   "jvr_change_2019_2025": 0.8,
+   "ur_change_2010_2025": -2.2
+  },
+  "PL": {
+   "jvr2025": 0.8,
+   "jvr2019": 1.2,
+   "ur2025": 3.1,
+   "ur2010": 10.0,
+   "jvr_change_2019_2025": -0.4,
+   "ur_change_2010_2025": -6.9
+  },
+  "EU27_2020": {
+   "jvr2025": 2.1,
+   "jvr2019": 2.4,
+   "ur2025": 6.0,
+   "ur2010": 10.1,
+   "jvr_change_2019_2025": -0.3,
+   "ur_change_2010_2025": -4.1
+  }
+ },
+ "eu_2025_rank_jvr": [
+  "Netherlands",
+  "Germany",
+  "France",
+  "EU27",
+  "Italy",
+  "Poland",
+  "Spain"
+ ],
+ "corr_eu_cross": {
+  "r": -0.434,
+  "p": 0.3302,
+  "n": 7
+ },
+ "de_vs_eu_jvr2025": 0.7,
+ "de_vs_eu_ur2025": -2.2,
+ "ur_q_latest": {
+  "2026-Q2": 4.0
+ },
+ "sql_checks": {
+  "q1": {
+   "rows": 16,
+   "head": [
+    [
+     2010,
+     1.7,
+     6.6
+    ],
+    [
+     2011,
+     2.6,
+     5.5
+    ],
+    [
+     2012,
+     2.4,
+     5.1
+    ]
+   ]
+  },
+  "q2": {
+   "rows": 1,
+   "head": [
+    [
+     2022,
+     4.7
+    ]
+   ]
+  },
+  "q3": {
+   "rows": 20,
+   "head": [
+    [
+     2011,
+     "C",
+     1.4
+    ],
+    [
+     2011,
+     "F",
+     2.9
+    ],
+    [
+     2011,
+     "G-N",
+     3.1
+    ]
+   ]
+  },
+  "q4": {
+   "rows": 8,
+   "head": [
+    [
+     "NL",
+     4.4
+    ],
+    [
+     "DE",
+     2.8
+    ],
+    [
+     "EA20",
+     2.3
+    ]
+   ]
+  },
+  "q5": {
+   "rows": 61,
+   "head": [
+    [
+     "2010-Q4",
+     2.2,
+     6.3
+    ],
+    [
+     "2011-Q1",
+     2.8,
+     5.9
+    ],
+    [
+     "2011-Q2",
+     2.5,
+     5.5
+    ]
+   ]
+  },
+  "q6": {
+   "rows": 16,
+   "head": [
+    [
+     2010,
+     50.7
+    ],
+    [
+     2011,
+     51.6
+    ],
+    [
+     2012,
+     48.9
+    ]
+   ]
+  },
+  "q7": {
+   "rows": 16,
+   "head": [
+    [
+     2010,
+     10.5,
+     6.6,
+     3.9
+    ],
+    [
+     2011,
+     9.1,
+     5.5,
+     3.6
+    ],
+    [
+     2012,
+     8.6,
+     5.1,
+     3.5
+    ]
+   ]
+  },
+  "q8": {
+   "rows": 16,
+   "head": [
+    [
+     2010,
+     0.26
+    ],
+    [
+     2011,
+     0.47
+    ],
+    [
+     2012,
+     0.47
+    ]
+   ]
+  }
+ }
+}
